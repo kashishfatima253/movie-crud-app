@@ -6,11 +6,15 @@ import { connectDB, disconnectDB } from "./config/db.js";
 //in order to use import we can set type to module in package.json
 
 import movieRoutes from "./routes/movieRoutes.js";
-
+import authRoutes from "./routes/authRoutes.js";
 config();
 connectDB();
 
 const app = express(); //instance of app
+
+// Body parsing middlewares
+app.use(express.json());
+app.use(express.urlencoded({ extended: true })); //asks express to automatically parse data in the html form submission
 
 //Routing: where you want to send the HTTP request
 //In short routing just means connecting
@@ -18,6 +22,7 @@ const app = express(); //instance of app
 
 // API routes
 app.use("/movies", movieRoutes);
+app.use("/auth", authRoutes);
 
 const PORT = 5001;
 app.listen(PORT, () => {
@@ -38,4 +43,13 @@ process.on("uncaughtException", async (err) => {
   console.error("Uncaught Exception", err);
   await disconnectDB();
   process.exit(1);
+});
+
+// Graceful shutdown
+process.on("SIGTERM", async () => {
+  console.log("SIGTERM received, shutting down gracefully");
+  server.close(async () => {
+    await disconnectDB();
+    process.exit(0);
+  });
 });

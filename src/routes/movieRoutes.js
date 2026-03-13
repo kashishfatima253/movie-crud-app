@@ -20,6 +20,5 @@ router.delete("/", (req, res) => {
 });
 // in every request, there is a req and res param in
 // the callback function of the request
-// sometimes i just want to dieeeeeefkdkjfdkj aaaa why is life like this it should not be i am so tired, everything hurts, i hate everything, why do i, why can't i be grateful
 
 export default router;
