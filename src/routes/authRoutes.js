@@ -1,11 +1,12 @@
 import express from "express";
-import { login, register } from "../controllers/authController.js";
+import { login, logout, register } from "../controllers/authController.js";
 
 const router = express.Router();
 
 // HTTP Methods: GET POST PUT DELETE PATCH
 router.post("/register", register);
 router.post("/login", login);
+router.post("/logout", logout);
 
 // a controller is an organized way to the callback function in a request
 

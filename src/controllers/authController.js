@@ -1,5 +1,6 @@
 import { prisma } from "../config/db.js";
 import bcrypt from "bcryptjs";
+import { generateToken } from "../utils/generateToken.js";
 
 const register = async (req, res) => {
   const body = req.body;
@@ -28,6 +29,7 @@ const register = async (req, res) => {
       password: hashedPassword,
     },
   });
+  const token = generateToken(user.id, res);
 
   res.status(201).json({
     status: "success",
@@ -37,6 +39,7 @@ const register = async (req, res) => {
         name: name,
         email: email,
       },
+      token,
     },
   });
 };
@@ -59,6 +62,9 @@ const login = async (req, res) => {
     return res.status(401).json({ error: "Invalid email or password" });
   }
 
+  //generate JWT
+  const token = generateToken(user.id, res);
+
   res.status(201).json({
     status: "success",
     data: {
@@ -66,8 +72,25 @@ const login = async (req, res) => {
         id: user.id,
         email: email,
       },
+      token,
     },
   });
 };
 
-export { register, login };
+// one of the parts of logging in is generating a token
+// that is going to represent that instance of the user logged in
+// this is called the 'JWT token' which is used in every api after login
+// to identify the logged in user
+
+const logout = async (req, res) => {
+  res.cookie("jwt", "", {
+    expires: new Date(0),
+    httpOnly: true,
+  });
+  res.status(200).json({
+    status: "success",
+    message: "Logged out successfully",
+  });
+};
+
+export { register, login, logout };

@@ -3,7 +3,7 @@ import express from "express";
 const router = express.Router();
 
 // HTTP Methods: GET POST PUT DELETE PATCH
-router.get("/hello", (req, res) => {
+router.get("/", (req, res) => {
   res.json({ httpMethod: "get" });
 });
 
